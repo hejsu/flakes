@@ -16,4 +16,11 @@
       || config.services.tailscale.serve.configFile != null
     );
   };
+
+  # Upstream tailscale-serve only orders after tailscaled/tailscaled-set and can
+  # race tailscaled startup with "unexpected state: NoState" during switches.
+  systemd.services.tailscale-serve = lib.mkIf config.services.tailscale.serve.enable {
+    after = [ "tailscale-online.target" ];
+    wants = [ "tailscale-online.target" ];
+  };
 }
