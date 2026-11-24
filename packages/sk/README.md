@@ -6,11 +6,10 @@ OCaml dotfiles helper (plain `Unix` + `cmdliner` + `yojson`), installed into `PA
 nix run path:.#sk -- help  # standalone from the dotfiles root
 ```
 
-Development with `direnv`:
+Development with `direnv` (run `direnv allow` at the dotfiles root):
 
 ```sh
 cd packages/sk
-direnv allow
 dune build
 dune runtest
 dune exec sk -- help
