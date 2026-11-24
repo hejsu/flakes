@@ -25,21 +25,15 @@ def nix(*args):
 
 def render():
     base = os.environ["BASE_COMMIT"]
-    body = "\n".join([
-        "```text",
-        run("git", "log", "--format=%b", f"{base}..HEAD").rstrip(),
-        "```",
-        "",
-        "```diff",
-        run("git", "diff", "--", "modules/services/caddy.nix").rstrip(),
-        "```",
-        "",
-        START,
-        "_Waiting for build to generate closure diff…_",
-        END,
-        "",
-    ])
-    Path(os.environ["OUTPUT"]).write_text(body, encoding="utf-8")
+    lock_log = run("git", "log", "--format=%b", f"{base}..HEAD").rstrip()
+    caddy_diff = run("git", "diff", "--", "modules/services/caddy.nix").rstrip()
+    sections = []
+    if lock_log:
+        sections.append(f"```text\n{lock_log}\n```")
+    if caddy_diff:
+        sections.append(f"```diff\n{caddy_diff}\n```")
+    sections.append(f"{START}\n_Waiting for build to generate closure diff…_\n{END}")
+    Path(os.environ["OUTPUT"]).write_text("\n\n".join(sections) + "\n", encoding="utf-8")
 
 
 def diff():

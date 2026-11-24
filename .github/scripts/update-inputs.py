@@ -29,7 +29,7 @@ if os.getenv("CHECK_ONLY") != "true":
     before = recipe()
     nix(
         "flake", "update", "--commit-lock-file",
-        "--option", "commit-lock-file-summary", "chore: update flake inputs",
+        "--option", "commit-lock-file-summary", "^. flake: update inputs",
         *os.getenv("REQUESTED_INPUTS", "").split(),
     )
 elif previous:
