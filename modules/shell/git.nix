@@ -20,6 +20,7 @@ let cfg = config.modules.shell.git; in {
     home.configFile = {
       "git/config".source = "${self.configDir}/git/config";
       "git/ignore".source = "${self.configDir}/git/ignore";
+      "git/commit-template".source = "${self.configDir}/git/commit-template";
 
       "lazygit/config.yml".source = "${self.configDir}/lazygit/config.yml";
     };

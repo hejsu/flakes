@@ -3,6 +3,8 @@
   name  = suspen
 [init]
   defaultBranch = main
+[commit]
+  template = ~/.config/git/commit-template
 [pull]
   rebase = true
 [push]
