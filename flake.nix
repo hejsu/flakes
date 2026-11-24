@@ -27,10 +27,12 @@
       systems = [ "aarch64-darwin" "x86_64-linux" ];
       hosts = mapHosts ./hosts;
 
+      devShells.default = ./shell.nix;
+      checks = mapModules ./tests import;
+
       modules = mapModules ./modules id;
       profiles = mapModules ./profiles id;
       packages = mapModules ./packages id;
       overlays = mapModules ./overlays import;
-      checks = mapModules ./tests import;
     };
 }

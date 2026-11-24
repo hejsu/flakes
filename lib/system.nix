@@ -59,6 +59,7 @@ rec {
     , profiles ? { }
     , overlays ? { }
     , packages ? { }
+    , devShells ? { }
     , checks ? { }
     , ...
     }:
@@ -161,6 +162,8 @@ rec {
       nixosConfigurations = mkConfigs platforms.nixos;
 
       packages = genAttrs systems (system: withPkgs system { } packages);
+
+      devShells = genAttrs systems (system: withPkgs system { } devShells);
 
       checks = genAttrs systems (system: withPkgs system { flake = self; } checks);
 

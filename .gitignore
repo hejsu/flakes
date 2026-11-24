@@ -5,6 +5,7 @@ result-*
 # Caches
 .cache/
 **/.cache/
+.direnv/
 
 # OS artifacts
 .DS_Store
