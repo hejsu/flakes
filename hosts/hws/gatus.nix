@@ -15,11 +15,6 @@
       ui = {
         header = "suspended services";
         "default-sort-by" = "name";
-        buttons = [
-          { name = "cpa"; link = "http://cpa.blenny-ayu.ts.net/"; }
-          { name = "magpie"; link = "http://magpie.blenny-ayu.ts.net/"; }
-          { name = "sbsm"; link = "https://sbsm.aoran.eu.org/"; }
-        ];
       };
 
       endpoints = [

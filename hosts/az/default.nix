@@ -24,12 +24,6 @@
 
   ## Local config
   settings = { ... }: {
-    networking = {
-      firewall = {
-        allowedTCPPorts = [ 22 80 443 ];
-      };
-    };
-
     user.openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJH2kt92wMUL0HavbaoyDqYQA0pjusb54lIXIQSEg7H"
     ];

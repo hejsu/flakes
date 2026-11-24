@@ -37,11 +37,6 @@
       dhcpV4Config.UseDNS = false;
     };
 
-    nix.settings = {
-      experimental-features = [ "configurable-impure-env" ];
-      impure-env = "GOPROXY=https://goproxy.cn,direct";
-    };
-
     system.stateVersion = "26.05";
   };
 
@@ -61,6 +56,7 @@
     boot.loader.grub = {
       enable = true;
       device = "/dev/vda";
+      configurationLimit = 10;
     };
 
     fileSystems."/" = {

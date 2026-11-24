@@ -51,7 +51,6 @@
 
     launchd.user.envVariables = {
       SSH_AUTH_SOCK = "${config.home.dir}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh";
-      COPILOT_HOME = "${config.home.configDir}/copilot";
     };
 
     # Undo: sudo sysctl -w net.inet6.ip6.use_tempaddr=1 net.inet6.ip6.prefer_tempaddr=1
@@ -76,6 +75,8 @@
       dash
       mtr
       nil
+
+      devenv
 
       self.packages.atst
       self.packages.bitsrun
