@@ -23,7 +23,7 @@ let cfg = config.home; in {
 
     flakeDir = mkOption { type = str; default = "${cfg.dir}/.config/dotfiles"; };
 
-    impure.enable = mkEnableOption "replacing Hjem store links with mutable local files via `ss swap`";
+    impure.enable = mkEnableOption "replacing Hjem store links with mutable local files via `sk swap`";
   };
 
   config = {
@@ -34,9 +34,18 @@ let cfg = config.home; in {
       XDG_CONFIG_HOME = cfg.configDir;
       XDG_DATA_HOME = cfg.dataDir;
       XDG_STATE_HOME = cfg.stateDir;
+      SK_HOSTS = concatStringsSep " " (attrNames self.nixosConfigurations);
+      SK_INPUTS = concatStringsSep " " (filter (n: n != "self") (attrNames self.inputs));
     };
 
     home.sessionPath = [ "${cfg.binDir}" ];
+
+    programs.nh = {
+      enable = true;
+      flake = cfg.flakeDir;
+    };
+
+    environment.systemPackages = [ self.packages.sk ];
 
     hjem = {
       clobberByDefault = true;

@@ -2,7 +2,7 @@
 
 (require 'org)
 
-;; Tangle a config .org into tangle/ the moment it is saved, so `ss sync' never
+;; Tangle a config .org into tangle/ the moment it is saved, so `sk sync' never
 ;; ships a stale .el.  `async-program' is spelled out because a Dock-launched
 ;; Emacs has no /opt/homebrew/bin in PATH.
 (use-package org-auto-tangle

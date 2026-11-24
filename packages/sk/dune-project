@@ -1,6 +1,6 @@
 (lang dune 3.0)
-(name ss)
+(name sk)
 
 (package
- (name ss)
+ (name sk)
  (synopsis "Dotfiles management helper"))

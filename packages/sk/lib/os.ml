@@ -4,7 +4,7 @@
 
 (* Python's TemporaryDirectory: random name, 0700, removed on return,
    exception and Ctrl-C (Break). *)
-let with_tmp_dir ?(prefix = "ss-") fn =
+let with_tmp_dir ?(prefix = "sk-") fn =
   let dir = Filename.temp_dir prefix "" in
   Fun.protect
     ~finally:(fun () -> ignore (Sh.ok ["rm"; "-rf"; dir]))
@@ -24,7 +24,7 @@ let write_file ?mode path contents =
   in
   let tmp, oc =
     Filename.open_temp_file ~temp_dir:(Filename.dirname path) ~mode:[Open_binary]
-      (".ss-" ^ Filename.basename path ^ "-") ".tmp"
+      (".sk-" ^ Filename.basename path ^ "-") ".tmp"
   in
   try
     Fun.protect ~finally:(fun () -> close_out_noerr oc) (fun () ->

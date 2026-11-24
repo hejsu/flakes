@@ -5,7 +5,7 @@
   # Keep the normal boot-menu timeout for remote/Hyper-V console recovery.
   boot.loader.systemd-boot.enable = lib.mkDefault true;
 
-  # Interactive machines choose when to discard development closures (ss gc).
+  # Interactive machines choose when to discard development closures (sk gc).
   # nix.gc.automatic = false;
 
   # Compress under memory pressure rather than going straight to OOM. Keep

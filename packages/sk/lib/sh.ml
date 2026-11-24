@@ -9,7 +9,7 @@
    stdin and drains stdout concurrently, stdin is closed once written, EPIPE
    just stops feeding, and the exit status is the verdict. *)
 
-(* EPIPE instead of death when a child stops reading early. ss itself writing
+(* EPIPE instead of death when a child stops reading early. sk itself writing
    to a closed stdout then raises [Sys_error], reported by [Main.guard]. *)
 let () = Sys.set_signal Sys.sigpipe Sys.Signal_ignore
 

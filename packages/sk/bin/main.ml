@@ -1,6 +1,6 @@
 open Cmdliner
 open Cmdliner.Term.Syntax
-open Ss_lib
+open Sk
 
 let guard fn =
   try Ok (fn ()) with
@@ -34,10 +34,10 @@ let sync_cmd =
   let dry = Arg.(value & flag & info ["n"; "dry"] ~doc:"Only print actions.") in
   let ask = Arg.(value & flag & info ["a"; "ask"] ~doc:"Ask for confirmation.") in
   let verbose = Arg.(value & flag & info ["v"; "verbose"] ~doc:"Increase verbosity.") in
-  let no_nom = Arg.(value & flag & info ["no-nom"] ~doc:"Do not use nix-output-monitor.") in
+  let no_rom = Arg.(value & flag & info ["no-rom"] ~doc:"Do not use rom for build progress.") in
   Cmd.make info (
-    let+ dry and+ ask and+ verbose and+ no_nom in
-    guard (fun () -> Sync.sync ~dry ~ask ~verbose ~no_nom ())
+    let+ dry and+ ask and+ verbose and+ no_rom in
+    guard (fun () -> Sync.sync ~dry ~ask ~verbose ~no_rom ())
   )
 
 let rollback_cmd =
@@ -92,7 +92,7 @@ let gens () =
   | Env.Linux -> Sh.run ["nh"; "os"; "info"]
 
 (* nh loads this host's system config (config/options/pkgs) from NH_FLAKE,
-   which Env.init_repo exports; -H keeps it in step with SS_HOST. *)
+   which Env.init_repo exports; -H keeps it in step with SK_HOST. *)
 let repl () =
   match Env.os with
   | Env.Darwin -> Sh.run ["nh"; "darwin"; "repl"; "-H"; Env.host]
@@ -125,7 +125,7 @@ let enroll_cmd ~repo =
   )
 
 let root_cmd ~repo =
-  let info = Cmd.info "ss" ~doc:"Dotfiles management helper" in
+  let info = Cmd.info "sk" ~doc:"Dotfiles management helper" in
   let default = let+ () = Term.const () in guard Sync.sync in
   Cmd.group info ~default [
     sync_cmd;

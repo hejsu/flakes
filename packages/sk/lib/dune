@@ -1,0 +1,7 @@
+(rule
+ (with-stdout-to host_os.ml
+  (echo "let system = \"%{ocaml-config:system}\"\n")))
+
+(library
+ (name sk)
+ (libraries unix yojson spawn))

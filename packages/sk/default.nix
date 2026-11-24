@@ -9,7 +9,7 @@
 }:
 
 ocamlPackages.buildDunePackage {
-  pname = "ss";
+  pname = "sk";
   version = "0.1.0";
   duneVersion = "3";
   src = lib.cleanSourceWith {
@@ -25,15 +25,20 @@ ocamlPackages.buildDunePackage {
   nativeCheckInputs = [ age git coreutils gnused ];
   doCheck = true;
 
+  postBuild = ''
+    dune build --release bin/ssh_shim.exe
+  '';
+
   postInstall = ''
-    wrapProgram "$out/bin/ss" \
+    install -Dm755 _build/default/bin/ssh_shim.exe "$out/libexec/sk/ssh"
+    wrapProgram "$out/bin/sk" \
       --suffix PATH : ${lib.makeBinPath [ age git openssh coreutils ]}
   '';
 
   meta = {
     description = "Dotfiles management helper";
     license = lib.licenses.mit;
-    mainProgram = "ss";
+    mainProgram = "sk";
     platforms = lib.platforms.unix;
   };
 }

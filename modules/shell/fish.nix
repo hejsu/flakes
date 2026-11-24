@@ -33,14 +33,6 @@ let cfg = config.modules.shell.fish; in {
     environment.shells = [ pkgs.fish ];
     users.defaultUserShell = pkgs.fish;
 
-    home.sessionVariables = {
-      NH_FLAKE = config.home.flakeDir;
-      SS_BIN = "${self.packages.ss}/bin/ss";
-      SS_HOST = config.networking.hostName;
-      SS_HOSTS = lib.concatStringsSep " " (lib.attrNames self.nixosConfigurations);
-      SS_INPUTS = lib.concatStringsSep " " (lib.filter (n: n != "self") (lib.attrNames self.inputs));
-    };
-
     programs.fish.enable = true;
 
     home.configFile = {
@@ -101,7 +93,6 @@ let cfg = config.modules.shell.fish; in {
       yazi
       ripgrep
       wget
-      nh
       jq
     ];
   };

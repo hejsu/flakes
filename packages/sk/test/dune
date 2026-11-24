@@ -1,20 +1,20 @@
 (test
  (name test_sh)
  (modules test_sh)
- (libraries ss_lib alcotest unix))
+ (libraries sk alcotest unix))
 
 (test
  (name test_os)
  (modules test_os)
- (libraries ss_lib alcotest unix))
+ (libraries sk alcotest unix))
 
 (test
  (name test_enroll)
  (modules test_enroll)
- (libraries ss_lib alcotest unix))
+ (libraries sk alcotest unix))
 
 (test
  (name test_cli)
  (modules test_cli)
- (deps ../src/main.exe)
- (libraries ss_lib alcotest unix))
+ (deps ../bin/main.exe ../libexec/sk/ssh)
+ (libraries sk alcotest unix))

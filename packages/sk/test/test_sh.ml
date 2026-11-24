@@ -1,4 +1,4 @@
-open Ss_lib
+open Sk
 
 let big = String.init 1_048_576 (fun i -> Char.chr (i mod 256))
 let fails fn = try ignore (fn ()); false with Env.Error _ -> true
@@ -32,7 +32,7 @@ let test_cwd () =
   Alcotest.(check string) "child runs in ~cwd" tmp (Sh.read ~cwd:tmp ["pwd"; "-P"] |> String.trim);
   Alcotest.(check string) "parent cwd untouched" before (Sys.getcwd ());
   Alcotest.(check bool) "missing ~cwd is Env.Error" true
-    (fails (fun () -> Sh.run ~cwd:"/nonexistent-ss-dir" ["true"]));
+    (fails (fun () -> Sh.run ~cwd:"/nonexistent-sk-dir" ["true"]));
   Alcotest.(check string) "parent cwd untouched after failure" before (Sys.getcwd ())
 
 let test_resolve () =
@@ -40,24 +40,24 @@ let test_resolve () =
   Alcotest.(check string) "lookup honours ~env PATH" "/bin"
     (Sh.read ~env:["PATH", "/bin"] ["sh"; "-c"; "printf %s \"$PATH\""]);
   Alcotest.(check bool) "not on overridden PATH" true
-    (fails (fun () -> Sh.run ~env:["PATH", "/nonexistent-ss-dir"] ["sh"; "-c"; "true"]));
+    (fails (fun () -> Sh.run ~env:["PATH", "/nonexistent-sk-dir"] ["sh"; "-c"; "true"]));
   Alcotest.(check bool) "directories are skipped" true
     (fails (fun () -> Sh.run ~env:["PATH", "/"] ["tmp"]))
 
 let test_env () =
   Alcotest.(check string) "adds variable" "v"
-    (Sh.read ~env:["SS_T", "v"] ["sh"; "-c"; "printf %s \"$SS_T\""]);
+    (Sh.read ~env:["SK_T", "v"] ["sh"; "-c"; "printf %s \"$SK_T\""]);
   Alcotest.(check string) "overrides inherited" "/nowhere"
     (Sh.read ~env:["HOME", "/nowhere"] ["sh"; "-c"; "printf %s \"$HOME\""]);
   Alcotest.(check bool) "keeps the rest" true
-    (Sh.read ~env:["SS_T", "v"] ["sh"; "-c"; "printf %s \"$PATH\""] <> "")
+    (Sh.read ~env:["SK_T", "v"] ["sh"; "-c"; "printf %s \"$PATH\""] <> "")
 
 let test_status () =
   Alcotest.(check bool) "ok true" true (Sh.ok ["true"]);
   Alcotest.(check bool) "ok false" false (Sh.ok ["false"]);
   Alcotest.(check bool) "run raises on exit 1" true (fails (fun () -> Sh.run ["false"]));
   Alcotest.(check bool) "read raises on exit 1" true (fails (fun () -> Sh.read ["false"]));
-  Alcotest.(check bool) "missing program" true (fails (fun () -> Sh.run ["ss-no-such-prog"]));
+  Alcotest.(check bool) "missing program" true (fails (fun () -> Sh.run ["sk-no-such-prog"]));
   Alcotest.(check bool) "signal reported" true
     (try Sh.run ["sh"; "-c"; "kill -TERM $$"]; false
      with Env.Error msg -> String.ends_with ~suffix:"killed by SIGTERM" msg)
@@ -69,7 +69,7 @@ let test_no_fd_leak () =
     ignore (Sh.read ~stdin:(`String "x") ~stderr:`Null ["cat"]);
     ignore (Sh.ok ~stdin:(`String big) ["true"]);
     ignore (Sh.ok ~stdin:`Null ~stdout:`Null ~stderr:`Null ["false"]);
-    (try Sh.run ~stdin:(`String "x") ["ss-no-such-prog"] with Env.Error _ -> ())
+    (try Sh.run ~stdin:(`String "x") ["sk-no-such-prog"] with Env.Error _ -> ())
   done;
   Alcotest.(check int) "fd count stable" before (count ())
 

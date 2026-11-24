@@ -1,0 +1,10 @@
+(executable
+ (name main)
+ (public_name sk)
+ (modules main)
+ (libraries sk cmdliner))
+
+(executable
+ (name ssh_shim)
+ (modules ssh_shim)
+ (libraries sk))

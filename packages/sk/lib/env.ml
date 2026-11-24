@@ -18,7 +18,7 @@ let user =
   with Not_found -> Option.value (var "USER") ~default:"unknown"
 
 let host =
-  match var "SS_HOST" with
+  match var "SK_HOST" with
   | Some h -> h
   | None ->
       let h = Unix.gethostname () in
@@ -37,7 +37,7 @@ let is_seg s =
 let parse_host ~repo name =
   let ok =
     is_seg name
-    && (match var "SS_HOSTS" with
+    && (match var "SK_HOSTS" with
         | Some hs -> List.mem name (String.split_on_char ' ' hs)
         | None -> Sys.file_exists (Printf.sprintf "%s/hosts/%s/default.nix" repo name))
   in
@@ -46,7 +46,7 @@ let parse_host ~repo name =
 let parse_input name =
   let ok =
     is_seg name
-    && (match var "SS_INPUTS" with
+    && (match var "SK_INPUTS" with
         | Some ins -> List.mem name (String.split_on_char ' ' ins)
         | None -> true)
   in

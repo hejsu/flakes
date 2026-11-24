@@ -1,0 +1,5 @@
+(subdir libexec/sk
+ (rule
+  (target ssh)
+  (deps ../../bin/ssh_shim.exe)
+  (action (copy %{deps} %{target}))))

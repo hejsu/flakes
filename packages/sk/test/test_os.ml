@@ -1,4 +1,4 @@
-open Ss_lib
+open Sk
 
 let ( // ) = Filename.concat
 let read p = In_channel.with_open_bin p In_channel.input_all

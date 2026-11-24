@@ -1,17 +1,14 @@
-let sync ?(dry = false) ?(ask = false) ?(verbose = false) ?(no_nom = false) () =
+let sync ?(dry = false) ?(ask = false) ?(verbose = false) ?(no_rom = false) () =
   Impure.require_clean ();
   let flags =
     (if dry then ["--dry"] else [])
     @ (if ask then ["--ask"] else [])
     @ (if verbose then ["--verbose"] else [])
-    @ (if no_nom then ["--no-nom"] else [])
+    @ (if no_rom then ["--no-rom"] else [])
   in
   match Env.os with
   | Linux -> Sh.run (["nh"; "os"; "switch"] @ flags)
-  | Darwin ->
-      (* WORKAROUND: https://github.com/nix-community/nh/issues/739 *)
-      Os.with_tmp_dir ~prefix:"nh-switch-" (fun scratch ->
-          Sh.run ~cwd:scratch (["nh"; "darwin"; "switch"] @ flags))
+  | Darwin -> Sh.run (["nh"; "darwin"; "switch"] @ flags)
 
 let rollback ?gen () =
   Impure.require_clean ();

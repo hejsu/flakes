@@ -1,4 +1,4 @@
-open Ss_lib
+open Sk
 
 let ( // ) = Filename.concat
 let read_file p = In_channel.with_open_bin p In_channel.input_all
@@ -79,7 +79,7 @@ let test_patch_prefix_and_comments () =
     true (fails (fun () -> Enroll.patch_sops ~host:"syd" ~public:key_a "keys:\n  - &se age1xxx\n"))
 
 let with_sandbox fn =
-  Os.with_tmp_dir ~prefix:"ss-test-" (fun root ->
+  Os.with_tmp_dir ~prefix:"sk-test-" (fun root ->
       let repo = root // "repo" in
       let bin = root // "bin" in
       let remote_root = root // "remote" in
@@ -165,7 +165,7 @@ let test_cleanup_on_upload_failure () =
       base_sops (read_file (repo // ".sops.yaml")))
 
 let () =
-  Alcotest.run "ss" [
+  Alcotest.run "sk" [
     "patch_sops", [
       Alcotest.test_case "append aligned anchor and reject duplicate" `Quick test_patch_append;
       Alcotest.test_case "prefix host, comments, and missing section" `Quick test_patch_prefix_and_comments;

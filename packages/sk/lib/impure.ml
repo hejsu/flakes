@@ -36,7 +36,7 @@ let require_enabled () =
 
 let require_clean () =
   if Sys.file_exists state_file && (read_state ()).active then
-    Env.fail "impure mode is active; activation would replace mutable copies with store links (run 'ss unswap' first)"
+    Env.fail "impure mode is active; activation would replace mutable copies with store links (run 'sk unswap' first)"
 
 let parse_entry ~repo ~prefix e =
   let dst = e |> member "target" |> to_string in
