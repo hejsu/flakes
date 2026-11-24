@@ -13,7 +13,7 @@ let cfg = config.modules.xdg; in {
     environment.variables = {
       # Shells
       ZDOTDIR = "${config.home.configDir}/zsh";
-      HISTFILE = "${config.home.stateDir}/bash/history";
+      HISTFILE = "${config.home.stateDir}/bash_history";
       INPUTRC = "${config.home.configDir}/readline/inputrc";
       LESSHISTFILE = "${config.home.stateDir}/less/history";
 
@@ -21,9 +21,6 @@ let cfg = config.modules.xdg; in {
       NPM_CONFIG_USERCONFIG = "${config.home.configDir}/npm/npmrc";
       NPM_CONFIG_CACHE = "${config.home.cacheDir}/npm";
       NODE_REPL_HISTORY = "${config.home.dataDir}/node/repl_history";
-
-      # GitHub Copilot (still used by VS Code)
-      COPILOT_HOME = "${config.home.configDir}/copilot";
 
       # Toolchains / Dev
       DOCKER_CONFIG = "${config.home.configDir}/docker";
@@ -34,11 +31,10 @@ let cfg = config.modules.xdg; in {
       WGETRC = "${config.home.configDir}/wgetrc";
     };
 
-    # macOS /etc/zshrc hardcodes HISTFILE to ~/.zsh_history; override it here.
-    home.configFile."zsh/.zshrc".text = ''
-      HISTFILE="${config.home.stateDir}/zsh/history"
-      mkdir -p "${config.home.stateDir}/zsh"
-    '';
+    programs.zsh = {
+      histFile = "${config.home.stateDir}/zsh/history";
+      interactiveShellInit = ''mkdir -p "${config.home.stateDir}/zsh"'';
+    };
 
     home.configFile."wgetrc".text = ''
       hsts-file = ${config.home.cacheDir}/wget-hsts

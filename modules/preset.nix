@@ -1,14 +1,25 @@
 # NixOS system defaults. Darwin excludes this module in its adaptation layer.
 # Role-specific maintenance and security stay in profiles.
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
+  # Required on remote targets for `nh os switch --target-host` package diffs.
+  environment.systemPackages = [ pkgs.dix ];
+
   nix.optimise.automatic = true;
   nix.settings = {
     warn-dirty = false;
     use-xdg-base-directories = true;
     trusted-users = [ config.user.name "root" ];
     experimental-features = [ "nix-command" "flakes" ];
+    substituters = [
+      "https://suspen.cachix.org?priority=20"
+      "https://cache.numtide.com"
+    ];
+    trusted-public-keys = [
+      "suspen.cachix.org-1:RU+fX6MttiKajapdYBEOEbq/nuQGl5Qb8BTPTkLs4TU="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+    ];
   };
 
   networking = {

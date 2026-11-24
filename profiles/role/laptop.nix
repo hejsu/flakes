@@ -66,6 +66,11 @@
   security.pam.services.sudo_local.touchIdAuth = true;
 
   system.defaults = {
+    desktopservices = {
+      DSDontWriteNetworkStores = true;
+      DSDontWriteUSBStores = true;
+    };
+
     dock.autohide = true;
     dock.mru-spaces = false;
 

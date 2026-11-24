@@ -4,11 +4,11 @@
 { lib, ... }: {
   home.impure.enable = false;
 
-  # Clean unattended machines, retaining two weeks of old system generations.
-  nix.gc = {
-    automatic = true;
+  # Clean unattended machines, retaining two weeks and at least three generations.
+  programs.nh.clean = {
+    enable = true;
     dates = "weekly";
-    options = "--delete-older-than 14d";
+    extraArgs = "--keep 3 --keep-since 14d";
   };
 
   security.protectKernelImage = true;
