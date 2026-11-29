@@ -55,6 +55,8 @@
       # Advertised in QR/pairing links. This name resolves to Tailscale's
       # 4via6 address for 192.168.10.10; LAN-only devices use the bare IP.
       OPENCHAMBER_LAN_URL = "http://syd.lan.aoran.eu.org:6767";
+      # Reachable over LAN / Tailscale 4via6; disable outbound cloud relay.
+      OPENCHAMBER_RELAY_HOST = "off";
       OPENCHAMBER_TERMINAL_SHELL = "${pkgs.bashInteractive}/bin/bash";
 
       # Pinned so the managed OpenCode server keeps its port across restarts.
