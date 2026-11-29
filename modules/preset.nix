@@ -43,5 +43,7 @@
     wait-online.enable = false;
   };
 
+  services.resolved.settings.Resolve.LLMNR = "no";
+
   services.journald.settings.Journal.SystemMaxUse = "200M";
 }
