@@ -24,3 +24,5 @@ nix-eval.json
 
 # Antigravity CLI materialised workspace skills
 skills/
+
+.vscode/

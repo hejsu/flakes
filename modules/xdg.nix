@@ -26,6 +26,10 @@ let cfg = config.modules.xdg; in {
       DOCKER_CONFIG = "${config.home.configDir}/docker";
       GNUPGHOME = "${config.home.dataDir}/gnupg";
 
+      # AI Agents
+      PI_CODING_AGENT_DIR = "${config.home.configDir}/pi";
+      PI_CODING_AGENT_SESSION_DIR = "${config.home.dataDir}/pi/sessions";
+
       # Databases & CLI Tools
       SQLITE_HISTORY = "${config.home.stateDir}/sqlite_history";
       WGETRC = "${config.home.configDir}/wgetrc";

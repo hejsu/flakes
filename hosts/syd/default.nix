@@ -3,6 +3,7 @@
 
   includes = [
     ./openchamber.nix
+    ./rex.nix
     ./syncthing.nix
   ];
 
@@ -28,8 +29,16 @@
     };
   };
 
-  settings = {
+  settings = { self, pkgs, ... }: {
     system.stateVersion = "26.11";
+
+    user.packages = [
+      self.inputs.llm-agents.packages.pi
+
+      (pkgs.writeShellScriptBin "opencode" ''
+        exec ${self.inputs.llm-agents.packages.opencode2}/bin/opencode2 "$@"
+      '')
+    ];
   };
 
   hardware = {
