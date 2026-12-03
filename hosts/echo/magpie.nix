@@ -17,7 +17,12 @@
     image = "ghcr.io/yetone/magpie:latest";
     labels."io.containers.autoupdate" = "registry";
     networks = [ "host" ];
-    environment.MAGPIE_ADDR = "127.0.0.1:3425";
+    environment = {
+      MAGPIE_ADDR = "127.0.0.1:3425";
+      CODEBUDDY_PATH = "/config/codebuddy/node_modules/.bin/codebuddy";
+      CODEBUDDY_BRIDGE_NATIVE_TOOLS = "0";
+      CODEBUDDY_CLI_DISABLE_AUTO_UPDATE = "true";
+    };
     environmentFiles = [ config.sops.templates."magpie.env".path ];
     volumes = [ "/var/lib/magpie:/config" ];
     cmd = [ "web" "--addr" "127.0.0.1:3430" "--no-open" ];
