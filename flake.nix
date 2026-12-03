@@ -26,7 +26,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, ... }:
+  outputs = inputs@{ nixpkgs, ... }:
     with import ./lib { inherit (nixpkgs) lib; };
     mkFlake inputs {
       systems = [ "aarch64-darwin" "x86_64-linux" ];

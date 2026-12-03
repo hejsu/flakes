@@ -9,7 +9,7 @@
     networks = [ "ucas" ];
   };
 
-  modules = { config } : {
+  modules = {
     sops.enable = true;
 
     apps = {

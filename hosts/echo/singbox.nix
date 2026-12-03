@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }: {
+{ config, ... }: {
   modules.services.sing-box.subscription.enable = true;
 
   sops.secrets = {

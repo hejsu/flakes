@@ -1,5 +1,5 @@
 # Option shims for sops-nix's darwin backend.
-{ config, lib, ... }:
+{ lib, ... }:
 
 let
   unitsOption = lib.mkOption {
