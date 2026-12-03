@@ -221,6 +221,27 @@ let test_deploy_ssh_multiplexing () =
       ]
       (calls ()))
 
+let test_gc_flags () =
+  with_sandbox (fun ~root:_ ~home:_ ~repo:_ ~bin:_ ~calls ~clear_calls ->
+    Alcotest.(check int) "gc default preserves direnv" 0 (run_sk ["gc"]);
+    Alcotest.(check (list string)) "nh clean all with --no-direnv"
+      ["nh clean all --optimise --keep 3 --no-direnv"]
+      (calls ());
+
+    clear_calls ();
+    Alcotest.(check int) "gc --prune-direnv omits --no-direnv" 0
+      (run_sk ["gc"; "--prune-direnv"]);
+    Alcotest.(check (list string)) "nh clean all without --no-direnv"
+      ["nh clean all --optimise --keep 3"]
+      (calls ());
+
+    clear_calls ();
+    Alcotest.(check int) "gc forwards all flags" 0
+      (run_sk ["gc"; "-u"; "-k"; "2"; "-K"; "14d"; "-n"; "-a"]);
+    Alcotest.(check (list string)) "nh clean user flags"
+      ["nh clean user --optimise --keep 2 --no-direnv --keep-since 14d --dry --ask"]
+      (calls ()))
+
 let () =
   Alcotest.run "sk-cli" [
     "path", [
@@ -230,5 +251,8 @@ let () =
       Alcotest.test_case "arg converters and impure swap" `Quick test_cli_guards_and_impure;
       Alcotest.test_case "remote impure deploy guard" `Quick test_remote_impure_guard;
       Alcotest.test_case "deploy ssh multiplexing" `Quick test_deploy_ssh_multiplexing;
+    ];
+    "gc", [
+      Alcotest.test_case "gc flags and --no-direnv default" `Quick test_gc_flags;
     ];
   ]

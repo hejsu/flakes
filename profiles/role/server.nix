@@ -8,7 +8,7 @@
   programs.nh.clean = {
     enable = true;
     dates = "weekly";
-    extraArgs = "--keep 3 --keep-since 14d";
+    extraArgs = "--keep 3 --keep-since 14d --no-direnv";
   };
 
   security.protectKernelImage = true;

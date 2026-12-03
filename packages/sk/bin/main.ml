@@ -56,11 +56,15 @@ let gc_cmd =
     Arg.(value & opt (some string) None & info ["K"; "keep-since"] ~docv:"DURATION"
            ~doc:"Keep generations and gcroots newer than $(docv) (e.g. 14d).")
   in
+  let prune_direnv =
+    Arg.(value & flag & info ["prune-direnv"]
+           ~doc:"Also prune active direnv gcroots older than $(b,--keep-since).")
+  in
   let dry = Arg.(value & flag & info ["n"; "dry"] ~doc:"Only print actions.") in
   let ask = Arg.(value & flag & info ["a"; "ask"] ~doc:"Ask for confirmation.") in
   Cmd.make info (
-    let+ user and+ keep and+ keep_since and+ dry and+ ask in
-    guard (fun () -> Gc.gc ~user ~keep ~keep_since ~dry ~ask)
+    let+ user and+ keep and+ keep_since and+ prune_direnv and+ dry and+ ask in
+    guard (fun () -> Gc.gc ~user ~keep ~keep_since ~prune_direnv ~dry ~ask)
   )
 
 let pull ~repo = function
