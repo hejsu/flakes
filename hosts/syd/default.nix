@@ -3,7 +3,7 @@
 
   includes = [
     ./openchamber.nix
-    ./rex.nix
+    # ./rex.nix
     ./syncthing.nix
   ];
 

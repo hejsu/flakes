@@ -58,9 +58,6 @@
       # Reachable over LAN / Tailscale 4via6; disable outbound cloud relay.
       OPENCHAMBER_RELAY_HOST = "off";
       OPENCHAMBER_TERMINAL_SHELL = "${pkgs.bashInteractive}/bin/bash";
-
-      # Pinned so the managed OpenCode server keeps its port across restarts.
-      OPENCODE_PORT = "6769";
     };
 
     # OpenChamber persists its own JWT secret in this directory, so sessions
