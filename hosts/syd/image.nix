@@ -114,8 +114,9 @@
   systemd.services.nix-gc.requires = [ "register-nix-paths.service" ];
   systemd.services.nix-optimise.requires = [ "register-nix-paths.service" ];
 
-  image.extension = "vhdx";
-  system.build.image = config.image.repart.image.overrideAttrs (old: {
+  # nixpkgs' image/repart.nix sets both without mkDefault.
+  image.extension = lib.mkForce "vhdx";
+  system.build.image = lib.mkForce (config.image.repart.image.overrideAttrs (old: {
     nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.qemu-utils pkgs.jq ];
     postBuild = (old.postBuild or "") + ''
       raw_size="$(stat -c %s "${config.image.baseName}.raw")"
@@ -125,5 +126,5 @@
         | jq -e --argjson size "$raw_size" '.format == "vhdx" and .["virtual-size"] == $size'
       rm "${config.image.baseName}.raw"
     '';
-  });
+  }));
 }
