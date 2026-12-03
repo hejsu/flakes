@@ -84,10 +84,12 @@ let cfg = config.modules.shell.fish; in {
       ];
     };
 
+    # System-wide so NixOS links it into /etc/terminfo for sudo/sudoedit and root shells.
+    environment.systemPackages = [ pkgs.kitty.terminfo ];
+
     user.packages = with pkgs; [
       # CLI core & tools
       fishPlugins.async-prompt
-      kitty.terminfo
       coreutils
       fzf
       yazi
