@@ -10,7 +10,6 @@
     configureNginx = false;
     port = 8081;
     stunPort = 3478;
-    openFirewall = true;
     verifyClients = true;
   };
 

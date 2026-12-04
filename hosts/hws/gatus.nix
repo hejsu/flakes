@@ -10,12 +10,7 @@
         port = 8080;
       };
       concurrency = 2;
-      storage.type = "memory";
-
-      ui = {
-        header = "suspended services";
-        "default-sort-by" = "name";
-      };
+      ui.header = "suspended services";
 
       endpoints = [
         {

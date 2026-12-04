@@ -33,7 +33,8 @@ let
       runHook postInstall
     '';
   };
-in {
+in
+{
   gatus = prev.gatus.overrideAttrs (old: {
     inherit version src patches;
     vendorHash = "sha256-/IfnwjAtBK0qlGQz7uqGzQ0nw7emW7jdptEMYoTMSoQ=";
