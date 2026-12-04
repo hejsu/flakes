@@ -15,6 +15,11 @@ on:
         type: string
         required: false
         default: ''
+      diff-pr:
+        description: 'Pull request number associated with the closure diff'
+        type: string
+        required: false
+        default: ''
     secrets:
       CACHIX_AUTH_TOKEN:
         required: true
@@ -131,10 +136,16 @@ jobs:
         continue-on-error: true
         env:
           DIFF_BASE: ${{ inputs.diff-base }}
+          DIFF_PR: ${{ inputs.diff-pr }}
           HOSTS_JSON: ${{ runner.temp }}/hosts.json
           RESULT_PREFIX: ${{ runner.temp }}/result
           OUTPUT: ${{ runner.temp }}/closure-diff/${{ matrix.configurations }}-${{ matrix.system }}.txt
-        run: python3 .github/scripts/update-report.py diff
+        run: |
+          python3 .github/scripts/update-report.py diff
+          head=$(git rev-parse --verify HEAD)
+          jq -n --arg pr "$DIFF_PR" --arg base "$DIFF_BASE" --arg head "$head" \
+            --arg system "$SYSTEM" '{pr: $pr, base: $base, head: $head, system: $system}' \
+            > "${OUTPUT%.txt}.json"
 
       - name: Upload closure diff
         if: inputs.diff-base != '' && steps.hosts.outputs.count != '0'
@@ -142,6 +153,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: closure-diff-${{ matrix.system }}
-          path: ${{ runner.temp }}/closure-diff/*.txt
+          path: ${{ runner.temp }}/closure-diff/
           if-no-files-found: ignore
           retention-days: 1
