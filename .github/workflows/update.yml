@@ -78,7 +78,10 @@ jobs:
         env:
           BASE_COMMIT: ${{ steps.checkout.outputs.commit }}
           OUTPUT: ${{ runner.temp }}/update-pr.md
-        run: python3 .github/scripts/update-report.py render
+        run: |
+          python3 .github/scripts/update-report.py render
+          printf '\n[Actions run](%s/%s/actions/runs/%s)\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$OUTPUT"
 
       - name: Create or update pull request
         id: pr
@@ -94,7 +97,7 @@ jobs:
           commit-message: '^. caddy: refresh dependency hash'
           title: '^. flake: update dependency state'
           body-path: ${{ runner.temp }}/update-pr.md
-          reviewers: ${{ github.repository_owner }}
+          draft: always-true
 
   build:
     name: Build prepared configuration
@@ -136,4 +139,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ needs.prepare.outputs.pr }}
           DIFF_DIR: ${{ runner.temp }}/closure-diff
-        run: python3 .github/scripts/update-report.py update
+          REVIEWER: ${{ github.repository_owner }}
+        run: |
+          python3 .github/scripts/update-report.py update
+          gh pr ready "$PR_NUMBER"
+          gh pr edit "$PR_NUMBER" --add-reviewer "$REVIEWER"
