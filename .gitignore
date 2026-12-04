@@ -26,3 +26,6 @@ nix-eval.json
 skills/
 
 .vscode/
+
+.stfolder
+.stignore
