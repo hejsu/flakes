@@ -107,11 +107,6 @@
     enable = true;
     global.brewfile = true;
     enableFishIntegration = true;
-    onActivation = {
-      extraFlags = [ "--verbose" ];
-      autoUpdate = false;
-      upgrade = false;
-      cleanup = "none";
-    };
+    onActivation.extraFlags = [ "--verbose" ];
   };
 }
