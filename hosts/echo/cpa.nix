@@ -51,6 +51,7 @@ in
   sops.templates = {
     "cliproxyapi.env" = {
       mode = "0400";
+      restartUnits = [ "cliproxyapi.service" ];
       content = ''
         MANAGEMENT_PASSWORD="${config.sops.placeholder."cpa-management-key"}"
         GITHUB_TOKEN="${config.sops.placeholder."github-token"}"
@@ -59,6 +60,7 @@ in
 
     "cpa-usage-keeper.env" = {
       mode = "0400";
+      restartUnits = [ "cpa-usage-keeper.service" ];
       content = ''
         CPA_MANAGEMENT_KEY="${config.sops.placeholder."cpa-management-key"}"
         LOGIN_PASSWORD="${config.sops.placeholder."cpa-management-key"}"
