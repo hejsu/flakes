@@ -1,0 +1,87 @@
+PR #8 | base d5f7e95fd7c1b750b29ec304092cf59d93be0b8c | head 38616ece2968537b12fa2e762cb58fc89bff10d2
+
+# nixosConfigurations.az
+<<< /nix/store/k6n25sgbad5hbbvrmm71z6lsh7v4rb9f-nixos-system-az-27.05.20261128.9de57dd
+>>> /nix/store/9f59aw9q7alxmpv431819lvyfdgn6n8r-nixos-system-az-27.05.20261201.478c831
+
+CHANGED (9)
+[U*] cpupower           6.18.65, 6.18.65_fish-completions -> 6.18.66, 6.18.66_fish-completions
+[U*] hyperv-daemons     6.18.65-bin, 6.18.65-lib -> 6.18.66-bin, 6.18.66-lib
+[U.] hyperv-daemons-bin 6.18.65 -> 6.18.66
+[U.] initrd-linux       6.18.65 -> 6.18.66, -17.4 KiB
+[U.] linux              6.18.65, 6.18.65-modules ×2 -> 6.18.66, 6.18.66-modules ×2, +121 KiB
+[U*] nh                 4.5.1, 4.5.1_fish-completions -> 4.5.2, 4.5.2_fish-completions, -249 KiB
+[U.] nixos-system-az    27.05.20261128.9de57dd -> 27.05.20261201.478c831
+[U.] nsncd              1.5.3 -> 1.6.0
+[U*] sing-box           1.14.5 -> 1.14.6, +23.7 KiB
+
+PATHS: 873 -> 873 (+75, -75)
+SIZE: 2.14 GiB -> 2.14 GiB (+215 KiB)
+
+NOTE: 2 hidden (--full to show)
+
+# nixosConfigurations.echo
+<<< /nix/store/svz6h97h45bx867458c0zcg10kdwcrhr-nixos-system-echo-27.05.20261128.9de57dd
+>>> /nix/store/ka6karvm6agqja5q7si0dz1ws1c1dnaj-nixos-system-echo-27.05.20261201.478c831
+
+CHANGED (12)
+[U.] cli-proxy-api         8.1.8 -> 8.1.14, +3.47 MiB
+[U.] cpa-usage-keeper      2.1.2 -> 2.2.0, +537 KiB
+[U*] cpupower              6.18.65, 6.18.65_fish-completions -> 6.18.66, 6.18.66_fish-completions
+[U*] hyperv-daemons        6.18.65-bin, 6.18.65-lib -> 6.18.66-bin, 6.18.66-lib
+[U.] hyperv-daemons-bin    6.18.65 -> 6.18.66
+[U.] initrd-linux          6.18.65 -> 6.18.66
+[U.] linux                 6.18.65, 6.18.65-modules ×2 -> 6.18.66, 6.18.66-modules ×2, +121 KiB
+[U*] nh                    4.5.1, 4.5.1_fish-completions -> 4.5.2, 4.5.2_fish-completions, -249 KiB
+[U.] nixos-system-echo     27.05.20261128.9de57dd -> 27.05.20261201.478c831
+[U.] nsncd                 1.5.3 -> 1.6.0
+[U*] podman                6.1.4, 6.1.4-man -> 6.2.1, 6.2.1-man, +2.64 MiB
+[U*] sing-box              1.14.5 -> 1.14.6, +23.7 KiB
+
+REMOVED (2)
+[R.] podman-tmpfiles-nixos <none>
+[R.] runc                  1.6.0, -7.72 MiB
+
+PATHS: 930 -> 928 (+90, -92)
+SIZE: 2.52 GiB -> 2.52 GiB (-882 KiB)
+
+NOTE: 2 hidden (--full to show)
+
+# nixosConfigurations.hws
+<<< /nix/store/qsys6a1bz98rbz8a5lrq4l3rl9vbb234-nixos-system-hws-27.05.20261128.9de57dd
+>>> /nix/store/h82qmybmpgg66r4hmbwfl639gxw4m6pb-nixos-system-hws-27.05.20261201.478c831
+
+CHANGED (6)
+[U*] cpupower         6.18.65, 6.18.65_fish-completions -> 6.18.66, 6.18.66_fish-completions
+[U.] initrd-linux     6.18.65 -> 6.18.66
+[U.] linux            6.18.65, 6.18.65-modules ×2 -> 6.18.66, 6.18.66-modules ×2, +121 KiB
+[U*] nh               4.5.1, 4.5.1_fish-completions -> 4.5.2, 4.5.2_fish-completions, -249 KiB
+[U.] nixos-system-hws 27.05.20261128.9de57dd -> 27.05.20261201.478c831
+[U.] nsncd            1.5.3 -> 1.6.0
+
+PATHS: 874 -> 874 (+70, -70)
+SIZE: 2.12 GiB -> 2.12 GiB (+205 KiB)
+
+NOTE: 2 hidden (--full to show)
+
+# nixosConfigurations.syd
+<<< /nix/store/7z3sn1hy78id5d7xh0lnf2mfmvmsmk7f-nixos-system-syd-27.05.20261128.9de57dd
+>>> /nix/store/6v0a761cr48hyj5kggklclr8yf2msvbi-nixos-system-syd-27.05.20261201.478c831
+
+CHANGED (11)
+[U*] hyperv-daemons     6.18.65-bin, 6.18.65-lib -> 6.18.66-bin, 6.18.66-lib
+[U.] hyperv-daemons-bin 6.18.65 -> 6.18.66
+[U.] initrd-linux       6.18.65 -> 6.18.66
+[U.] linux              6.18.65, 6.18.65-modules ×2 -> 6.18.66, 6.18.66-modules ×2, +121 KiB
+[U*] nh                 4.5.1, 4.5.1_fish-completions -> 4.5.2, 4.5.2_fish-completions, -249 KiB
+[U.] nixos-system-syd   27.05.20261128.9de57dd -> 27.05.20261201.478c831
+[U.] nsncd              1.5.3 -> 1.6.0
+[U.] openchamber        2.8.1 -> 2.8.2, +2.60 MiB
+[U.] opencode2          2.4.2 -> 2.4.4, -8.09 MiB
+[U.] pi                 1.7.0 -> 1.8.0, +119 KiB
+[U*] rex                0.1.0-preview.25 -> 1.0.1-preview.1, +2.02 MiB
+
+PATHS: 945 -> 945 (+78, -78)
+SIZE: 3.21 GiB -> 3.21 GiB (-3.15 MiB)
+
+NOTE: 2 hidden (--full to show)

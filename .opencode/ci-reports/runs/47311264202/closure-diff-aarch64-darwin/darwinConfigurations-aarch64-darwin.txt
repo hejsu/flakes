@@ -1,0 +1,15 @@
+PR #8 | base d5f7e95fd7c1b750b29ec304092cf59d93be0b8c | head 38616ece2968537b12fa2e762cb58fc89bff10d2
+
+# darwinConfigurations.rhayader
+<<< /nix/store/brx0sri67g50lw6vlyxqfw90n942xx4q-darwin-system-26.11.594c680
+>>> /nix/store/pnlpyhaalgrm456spiy31222dqvn83m8-darwin-system-27.05.577bc86
+
+CHANGED (5)
+[U.] antigravity-cli 1.5.20 -> 1.5.23, +4.06 MiB
+[U.] darwin-system   26.11, 26.11.594c680 -> 27.05, 27.05.577bc86
+[U*] nh              4.5.1 -> 4.5.2, -266 KiB
+[U.] opencode2       2.4.2 -> 2.4.4, -8.16 MiB
+[U.] uv              0.13.9 -> 0.13.10, +513 KiB
+
+PATHS: 485 -> 485 (+44, -44)
+SIZE: 3.76 GiB -> 3.76 GiB (-3.86 MiB)
