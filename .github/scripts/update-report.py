@@ -45,6 +45,9 @@ def diff():
                    "--inputs-from", ".", "nixpkgs#dix").strip()) / "bin" / "dix"
 
     blocks = []
+    if pr := os.getenv("DIFF_PR"):
+        head = run("git", "rev-parse", "--verify", "HEAD").strip()
+        blocks.append(f"PR #{pr} | base {base} | head {head}")
     for i, host in enumerate(hosts):
         label = f"{configs}.{host}"
         new = str(Path(f"{prefix}-{i}" if i else prefix).resolve())
