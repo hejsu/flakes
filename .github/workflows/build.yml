@@ -93,11 +93,11 @@ jobs:
 
       - name: Run flake checks
         run: |
+          nix eval --json --no-update-lock-file ".#checks.$SYSTEM" --apply builtins.attrNames \
+            | jq -r --arg system "$SYSTEM" '.[] | ".#checks.\($system).\(. | tojson)"' \
+            > "$RUNNER_TEMP/checks"
           checks=()
-          while IFS= read -r check; do checks+=("$check"); done < <(
-            nix eval --json --no-update-lock-file ".#checks.$SYSTEM" --apply builtins.attrNames \
-              | jq -r --arg system "$SYSTEM" '.[] | ".#checks.\($system).\(. | tojson)"'
-          )
+          while IFS= read -r check; do checks+=("$check"); done < "$RUNNER_TEMP/checks"
           if (( ${#checks[@]} > 0 )); then
             nix build -L --no-link --no-update-lock-file "${checks[@]}"
           fi
