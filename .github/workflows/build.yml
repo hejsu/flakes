@@ -1,8 +1,6 @@
 name: Build and cache
 
 on:
-  pull_request:
-    branches: [main]
   workflow_call:
     inputs:
       ref:
@@ -25,20 +23,11 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: build-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
   build:
     name: Cache ${{ matrix.system }}
-    # Only build main or owner-authored PRs; fork PRs and other actors are not trusted.
-    if: >-
-      github.ref == 'refs/heads/main' ||
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.actor == github.repository_owner)
-    environment: ${{ github.event_name == 'pull_request' && 'nix-cache-pr' || 'nix-cache-main' }}
+    if: github.ref == 'refs/heads/main'
+    environment: nix-cache-main
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
 
@@ -128,7 +117,6 @@ jobs:
 
       - name: Keep the latest main system for each host
         if: >-
-          github.ref == 'refs/heads/main' &&
           (inputs.ref == '' || inputs.ref == 'refs/heads/main') &&
           steps.hosts.outputs.count != '0'
         run: |
