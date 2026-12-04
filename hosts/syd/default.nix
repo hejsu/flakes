@@ -30,15 +30,17 @@
   };
 
   settings = { self, pkgs, ... }: {
-    system.stateVersion = "26.11";
-
     user.packages = [
+      pkgs.devenv
+
       self.inputs.llm-agents.packages.pi
 
       (pkgs.writeShellScriptBin "opencode" ''
         exec ${self.inputs.llm-agents.packages.opencode2}/bin/opencode2 "$@"
       '')
     ];
+
+    system.stateVersion = "26.11";
   };
 
   hardware = {
