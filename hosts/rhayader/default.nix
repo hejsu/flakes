@@ -78,7 +78,7 @@
 
       devenv
 
-      self.packages.atst
+      self.packages.moepeek
       self.packages.bitsrun
 
       (pkgs.writeShellScriptBin "ucas-ipv6-ctl"
