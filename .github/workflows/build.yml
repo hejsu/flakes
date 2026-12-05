@@ -44,7 +44,6 @@ jobs:
 
     env:
       CACHE: ${{ vars.CACHIX_CACHE }}
-      SYSTEM: ${{ matrix.system }}
       CONFIGURATIONS: ${{ matrix.configurations }}
       # Apply after cachix use writes user-level substituters/public keys.
       NIX_CONFIG: |
@@ -80,23 +79,15 @@ jobs:
       - name: Show active caches
         run: nix config show --json | jq -r '.substituters.value[]'
 
-      - name: Run flake checks
-        run: |
-          nix eval --json --no-update-lock-file ".#checks.$SYSTEM" --apply builtins.attrNames \
-            | jq -r --arg system "$SYSTEM" '.[] | ".#checks.\($system).\(. | tojson)"' \
-            > "$RUNNER_TEMP/checks"
-          checks=()
-          while IFS= read -r check; do checks+=("$check"); done < "$RUNNER_TEMP/checks"
-          if (( ${#checks[@]} > 0 )); then
-            nix build -L --no-link --no-update-lock-file "${checks[@]}"
-          fi
+      - name: Run fleet-wide flake checks
+        if: matrix.system == 'x86_64-linux'
+        run: nix flake check -L --no-update-lock-file
 
       - name: Discover hosts for this platform
         id: hosts
         run: |
-          nix eval --json --no-update-lock-file ".#$CONFIGURATIONS" --apply \
-            "configs: builtins.filter (name: (builtins.getAttr name configs).pkgs.stdenv.hostPlatform.system == \"$SYSTEM\") (builtins.attrNames configs)" \
-            > "$RUNNER_TEMP/hosts.json"
+          nix eval --json --no-update-lock-file ".#$CONFIGURATIONS" \
+            --apply builtins.attrNames > "$RUNNER_TEMP/hosts.json"
           jq -r --arg configs "$CONFIGURATIONS" \
             '.[] | ".#\($configs).\(. | tojson).config.system.build.toplevel"' \
             "$RUNNER_TEMP/hosts.json" > "$RUNNER_TEMP/targets"

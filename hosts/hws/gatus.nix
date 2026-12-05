@@ -36,8 +36,8 @@
           ];
         }
         {
-          name = "sbsm";
-          url = "https://sbsm.aoran.eu.org/";
+          name = "singing";
+          url = "https://singing.aoran.eu.org/";
           interval = "5m";
           method = "HEAD";
           client.timeout = "10s";

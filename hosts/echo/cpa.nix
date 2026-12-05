@@ -115,6 +115,7 @@ in
       APP_BASE_PATH = "/keeper";
       WORK_DIR = "/var/lib/cpa-usage-keeper";
       AUTH_ENABLED = "true";
+      RANKING_ENABLED = "false";
     };
 
     serviceConfig = {
