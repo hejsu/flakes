@@ -13,14 +13,13 @@ let cfg = config.modules.xdg; in {
     environment.variables = {
       # Shells
       ZDOTDIR = "${config.home.configDir}/zsh";
-      HISTFILE = "${config.home.stateDir}/bash_history";
       INPUTRC = "${config.home.configDir}/readline/inputrc";
-      LESSHISTFILE = "${config.home.stateDir}/less/history";
+      LESSHISTFILE = "${config.home.stateDir}/lesshst";
 
       # Node / NPM
       NPM_CONFIG_USERCONFIG = "${config.home.configDir}/npm/npmrc";
       NPM_CONFIG_CACHE = "${config.home.cacheDir}/npm";
-      NODE_REPL_HISTORY = "${config.home.dataDir}/node/repl_history";
+      NODE_REPL_HISTORY = "${config.home.stateDir}/node_repl_history";
 
       # Toolchains / Dev
       DOCKER_CONFIG = "${config.home.configDir}/docker";
@@ -35,13 +34,22 @@ let cfg = config.modules.xdg; in {
       WGETRC = "${config.home.configDir}/wgetrc";
     };
 
+    programs.bash.interactiveShellInit = ''
+      HISTFILE="${config.home.stateDir}/bash_history"
+    '';
+
     programs.zsh = {
       histFile = "${config.home.stateDir}/zsh/history";
       interactiveShellInit = ''mkdir -p "${config.home.stateDir}/zsh"'';
     };
 
-    home.configFile."wgetrc".text = ''
-      hsts-file = ${config.home.cacheDir}/wget-hsts
-    '';
+    home.configFile = {
+      "zsh/.zshrc".text = ''
+        # Managed by dotfiles; prevents zsh-newuser-install when ZDOTDIR is set.
+      '';
+      "wgetrc".text = ''
+        hsts-file = ${config.home.cacheDir}/wget-hsts
+      '';
+    };
   };
 }

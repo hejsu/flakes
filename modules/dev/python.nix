@@ -15,7 +15,7 @@ let cfg = config.modules.dev.python; in {
 
     environment.variables = {
       PYTHONUSERBASE = "${config.home.dataDir}/python";
-      PYTHON_HISTORY = "${config.home.dataDir}/python/python_history";
+      PYTHON_HISTORY = "${config.home.stateDir}/python_history";
       PYTHONPYCACHEPREFIX = "${config.home.cacheDir}/python";
     };
   };
