@@ -20,25 +20,30 @@ let cfg = config.modules.services.sing-box; in {
     (lib.mkIf cfg.subscription.enable {
       sops.secrets."singbox-suburl" = { };
 
-      systemd.services.sing-box.serviceConfig.ExecStartPre = lib.mkAfter [
-        (pkgs.writeShellScript "sing-box-prepare-client" ''
-          set -eu
-          umask 077
+      systemd.services.sing-box.serviceConfig = {
+        # Keep /run/sing-box/config.json if sing-box stops or fails so
+        # singbox-subscription can still validate a fresh subscription against it.
+        RuntimeDirectoryPreserve = "yes";
+        ExecStartPre = lib.mkAfter [
+          (pkgs.writeShellScript "sing-box-prepare-client" ''
+            set -eu
+            umask 077
 
-          client="$STATE_DIRECTORY/client.json"
-          if [ ! -e "$client" ]; then
-            if [ -f /etc/sing-box/config.json ]; then
-              # Preserve the subscription when migrating from the previous directory.
-              ${pkgs.coreutils}/bin/install -m 0600 /etc/sing-box/config.json "$client"
-            else
-              (set -C; printf '{}\n' > "$client") || test -f "$client"
+            client="$STATE_DIRECTORY/client.json"
+            if [ ! -e "$client" ]; then
+              if [ -f /etc/sing-box/config.json ]; then
+                # Preserve the subscription when migrating from the previous directory.
+                ${pkgs.coreutils}/bin/install -m 0600 /etc/sing-box/config.json "$client"
+              else
+                (set -C; printf '{}\n' > "$client") || test -f "$client"
+              fi
             fi
-          fi
 
-          ${pkgs.coreutils}/bin/ln -sfnT \
-            "$client" "$RUNTIME_DIRECTORY/z-client.json"
-        '')
-      ];
+            ${pkgs.coreutils}/bin/ln -sfnT \
+              "$client" "$RUNTIME_DIRECTORY/z-client.json"
+          '')
+        ];
+      };
 
       systemd.services.singbox-subscription = {
         description = "Refresh sing-box client configuration";
@@ -84,7 +89,7 @@ let cfg = config.modules.services.sing-box; in {
           mv -fT -- "$tmp" "$state/client.json"
 
           ${lib.getExe' config.systemd.package "systemctl"} \
-            --no-block try-restart sing-box.service
+            --no-block restart sing-box.service
         '';
       };
 

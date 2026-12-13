@@ -48,9 +48,12 @@
     route = {
       default_domain_resolver = "local";
       rules = [
-        { action = "resolve"; }
         # This is an Internet exit, not an entry to az's LAN or Tailnet.
+        { domain_suffix = [ "ts.net" ]; action = "reject"; }
+        { action = "resolve"; }
         { ip_is_private = true; action = "reject"; }
+        # ip_is_private (Go netip.Addr.IsPrivate) excludes RFC 6598 CGNAT (Tailscale IPv4).
+        { ip_cidr = [ "100.64.0.0/10" ]; action = "reject"; }
       ];
       final = "direct";
     };
