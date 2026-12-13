@@ -62,6 +62,8 @@
     after = [ "network-online.target" ];
 
     serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
       User = config.user.name;
       ExecStart = "${lib.getExe self.packages.bitsrun} -auto-acid -config ${config.sops.templates."bitsrun-config.yaml".path}";
       NoNewPrivileges = true;

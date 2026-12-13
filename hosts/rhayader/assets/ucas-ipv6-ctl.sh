@@ -27,10 +27,15 @@ block in quick on en0 inet6 proto ipv6-icmp icmp6-type routeradv
 EOF
 
 # Remove untrusted default routes installed before the rules loaded.
-/usr/sbin/netstat -rn -f inet6 | awk '$1 == "default" && $2 ~ /%en0$/ { print $2 }' |
-while read -r gw; do
+/usr/sbin/netstat -rn -f inet6 | awk '$1 == "default" && $2 ~ /%en0$/ { print $2, $3 }' |
+while read -r gw flags; do
   case "$gw" in
     "$router"%*) ;;
-    *) /sbin/route delete -inet6 -ifscope en0 default "$gw" || true ;;
+    *)
+      case "$flags" in
+        *I*) /sbin/route delete -inet6 -ifscope en0 default "$gw" || true ;;
+        *) /sbin/route delete -inet6 default "$gw" || true ;;
+      esac
+      ;;
   esac
 done

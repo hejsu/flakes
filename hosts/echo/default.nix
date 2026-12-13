@@ -2,7 +2,7 @@
   system = "x86_64-linux";
 
   includes = [
-    ./backup.nix
+    # ./backup.nix
     ./cpa.nix
     ./ddns.nix
     ./lan.nix
@@ -85,6 +85,8 @@
       device = "/dev/disk/by-uuid/7855b7f2-2287-42bd-b0cd-21846731f6ae";
       fsType = "btrfs";
       options = [ "compress=zstd" "subvol=home" ];
+      # User home creation happens during activation, before normal mounts.
+      neededForBoot = true;
     };
 
     fileSystems."/nix" = {
@@ -96,7 +98,7 @@
     fileSystems."/boot" = {
       device = "/dev/disk/by-uuid/6F4E-E03F";
       fsType = "vfat";
-      options = [ "fmask=0022" "dmask=0022" ];
+      options = [ "fmask=0077" "dmask=0077" ];
     };
   };
 }
