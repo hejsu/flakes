@@ -26,5 +26,8 @@
     });
   };
 
-  config.user.home = lib.mkDefault "/Users/${config.user.name}";
+  config.user = {
+    home = lib.mkDefault "/Users/${config.user.name}";
+    group = lib.mkDefault "staff";
+  };
 }

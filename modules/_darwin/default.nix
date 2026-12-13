@@ -11,6 +11,7 @@
 
   imports = [
     ./apps
+    ./nix-index.nix
     ./parity.nix
     ./sops.nix
     ./syncthing.nix

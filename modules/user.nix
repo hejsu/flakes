@@ -20,7 +20,7 @@
 
     user = {
       isNormalUser = true;
-      group = "users";
+      group = lib.mkOptionDefault "users";
       extraGroups = [ "wheel" ];
     };
 
