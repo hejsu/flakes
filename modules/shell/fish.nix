@@ -74,13 +74,31 @@ let cfg = config.modules.shell.fish; in {
     programs.zoxide = {
       enable = true;
       excludeDirs = [
+        config.home.dir
         "/tmp"
+        "/tmp/*"
+        "/private/tmp"
+        "/private/tmp/*"
         "/var"
+        "/var/*"
+        "/private/var"
+        "/private/var/*"
         "/proc"
+        "/proc/*"
         "/sys"
-        "node_modules"
-        "dist"
-        "build"
+        "/sys/*"
+        "/run"
+        "/run/*"
+        "/nix/store"
+        "/nix/store/*"
+        "*/.Trash"
+        "*/.Trash/*"
+        "*/node_modules"
+        "*/node_modules/*"
+        "*/dist"
+        "*/dist/*"
+        "*/build"
+        "*/build/*"
       ];
     };
 
