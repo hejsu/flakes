@@ -75,6 +75,7 @@ jobs:
           name: ${{ env.CACHE }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           extraPullNames: feel-co,nix-community
+          skipPush: true
 
       - name: Show active caches
         run: nix config show --json | jq -r '.substituters.value[]'
@@ -138,4 +139,4 @@ jobs:
           name: closure-diff-${{ matrix.system }}
           path: ${{ runner.temp }}/closure-diff/*.txt
           if-no-files-found: ignore
-          retention-days: 1
+          retention-days: 30
