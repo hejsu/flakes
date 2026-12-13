@@ -96,7 +96,7 @@
 
   environment.etc."homebrew/brew.env".text = ''
     HOMEBREW_SYSTEM_ENV_TAKES_PRIORITY=1
-    HOMEBREW_API_DOMAIN=https://avoidtuna.mirrors.cernet.edu.cn/homebrew-bottles/api
+    HOMEBREW_API_DOMAIN=https://avoidtuna-ustc.mirrors.cernet.edu.cn/homebrew-bottles/api
     HOMEBREW_BOTTLE_DOMAIN=https://avoidtuna.mirrors.cernet.edu.cn/homebrew-bottles
     HOMEBREW_BREW_GIT_REMOTE=https://avoidtuna.mirrors.cernet.edu.cn/homebrew/brew.git
     HOMEBREW_CORE_GIT_REMOTE=https://avoidtuna.mirrors.cernet.edu.cn/homebrew/homebrew-core.git
