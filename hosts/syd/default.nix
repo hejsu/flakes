@@ -2,7 +2,7 @@
   system = "x86_64-linux";
 
   includes = [
-    ./openchamber.nix
+    ./opencode.nix
     # ./rex.nix
     ./syncthing.nix
   ];

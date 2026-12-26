@@ -115,6 +115,7 @@
         "coteditor"
 
         "windows-app"
+        "openchamber"
       ];
     };
   };
