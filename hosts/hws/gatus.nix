@@ -24,17 +24,17 @@
             "[STATUS] < 500"
           ];
         }
-        {
-          name = "magpie";
-          url = "http://magpie.blenny-ayu.ts.net/";
-          interval = "5m";
-          method = "HEAD";
-          client.timeout = "10s";
-          conditions = [
-            "[CONNECTED] == true"
-            "[STATUS] < 500"
-          ];
-        }
+        # {
+        #   name = "magpie";
+        #   url = "http://magpie.blenny-ayu.ts.net/";
+        #   interval = "5m";
+        #   method = "HEAD";
+        #   client.timeout = "10s";
+        #   conditions = [
+        #     "[CONNECTED] == true"
+        #     "[STATUS] < 500"
+        #   ];
+        # }
         {
           name = "singing";
           url = "https://singing.aoran.eu.org/";

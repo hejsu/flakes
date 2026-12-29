@@ -100,7 +100,6 @@
 
       casks = [
         "wechat"
-        "qq"
         "google-chrome"
         "zotero"
         "tencent-meeting"

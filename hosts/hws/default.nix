@@ -4,7 +4,6 @@
   includes = [
     ./derp.nix
     ./gatus.nix
-    ./ss-gateway.nix
   ];
 
   profiles = {

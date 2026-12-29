@@ -16,7 +16,8 @@ in
   services.tailscale.serve.services.cpa.endpoints."tcp:80" =
     "tcp://127.0.0.1:8315";
 
-  # Local path dispatch (Tailnet / gateway entry).
+  # Tailscale Serve forwards both paths to this loopback-only listener.
+  services.caddy.enable = true;
   services.caddy.virtualHosts."http://:8315".extraConfig = ''
     bind 127.0.0.1
 
@@ -24,24 +25,12 @@ in
       redir * /keeper/
     }
     handle /keeper* {
-      reverse_proxy 127.0.0.1:8318 {
-        # The public entry terminates TLS and hands off over loopback; keep its
-        # X-Forwarded-Proto instead of letting this hop rewrite it as http.
-        trusted_proxies 127.0.0.1
-      }
+      reverse_proxy 127.0.0.1:8318
     }
     handle {
-      reverse_proxy 127.0.0.1:8317 {
-        trusted_proxies 127.0.0.1
-      }
+      reverse_proxy 127.0.0.1:8317
     }
   '';
-
-  services.caddy.virtualHosts."https://echo.aoran.eu.org:8443".extraConfig = ''
-    reverse_proxy 127.0.0.1:8315
-  '';
-
-  networking.firewall.allowedTCPPorts = [ 8443 ];
 
   sops.secrets = {
     "cpa-management-key" = { };

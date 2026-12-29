@@ -4,9 +4,8 @@
   includes = [
     # ./backup.nix
     ./cpa.nix
-    ./ddns.nix
     ./lan.nix
-    ./magpie.nix
+    # ./magpie.nix
     ./singbox.nix
   ];
 
@@ -25,17 +24,16 @@
     };
 
     services = {
-      caddy.enable = true;
       openssh.enable = true;
       sing-box.enable = true;
     };
   };
 
   settings = { ... }: {
-    systemd.timers.podman-auto-update = {
-      wantedBy = [ "timers.target" ];
-      timerConfig.OnCalendar = [ "" "*-*-* 03:00:00" ];
-    };
+    # systemd.timers.podman-auto-update = {
+    #   wantedBy = [ "timers.target" ];
+    #   timerConfig.OnCalendar = [ "" "*-*-* 03:00:00" ];
+    # };
 
     # networking.getaddrinfo.precedence."::ffff:0:0/96" = 100;
 

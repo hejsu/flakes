@@ -76,7 +76,7 @@ let cfg = config.modules.services.sing-box; in {
             --retry 3 --retry-delay 5 --connect-timeout 10 --max-time 60 \
             --output "$tmp" -- "$url"
 
-          # Validate the gateway together with the candidate subscription.
+          # Validate the candidate subscription together with the host settings.
           if ! sing-box -D "$state" \
             -c /run/sing-box/config.json -c "$tmp" check \
             > "$state/subscription-check.log" 2>&1; then
